@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Teste: em que nível de premium está a sua clínica? · Numit</title>
+<meta name="description" content="5 perguntas, 2 minutos. Receba uma nota de 0 a 10 e veja onde a experiência da sua clínica não acompanha o preço que você cobra." />
+<meta property="og:title" content="Em que nível de premium está a sua clínica?" />
+<meta property="og:description" content="5 perguntas, 2 minutos. Uma nota de 0 a 10 e os pontos que estão custando pacientes de alto padrão." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230A0A0A'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='40' fill='%23C8D93A'>N</text></svg>" />
+<script>
+  /* ====== CONFIGURAÇÃO (preencher antes de divulgar) ====== */
+  window.CONFIG = {
+    WEBHOOK_URL: "",   // URL do webhook do n8n que leva o lead para o Kommo (POST, form-urlencoded)
+    AGENDA_URL: "",    // link de agendamento do diagnóstico (Calendly, Google Agenda...)
+    PIXEL_ID: ""       // opcional: ID do Pixel da Meta
+  };
+</script>
+<style>
+  :root {
+    --preto:#0A0A0A; --cinza-1:#141414; --cinza-2:#1E1E1E; --branco:#FFFFFF;
+    --texto-meio:rgba(255,255,255,.62); --texto-fraco:rgba(255,255,255,.32);
+    --borda:rgba(255,255,255,.08); --borda-forte:rgba(255,255,255,.18); --acento:#C8D93A;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--preto); color:var(--branco); font-family:'DM Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { min-height:100dvh; }
+  em, .serif { font-family:'DM Serif Display',Georgia,serif; font-style:italic; font-weight:400; }
+  .wrap { max-width:520px; margin:0 auto; padding:28px 20px 48px; min-height:100dvh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:36px; }
+  .logo { font-weight:700; letter-spacing:-.02em; font-size:22px; }
+  .logo span { color:var(--acento); }
+  .by { font-size:11px; color:var(--texto-fraco); letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+  .label { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--acento); }
+  .sep { width:40px; height:2px; background:var(--acento); margin:18px 0 22px; }
+  h1 { font-size:clamp(32px, 8.5vw, 44px); line-height:1.06; letter-spacing:-.03em; font-weight:700; }
+  h1 em { color:var(--acento); }
+  h2 { font-size:clamp(23px, 6vw, 28px); line-height:1.18; letter-spacing:-.015em; font-weight:600; }
+  .lead { color:var(--texto-meio); font-size:16px; line-height:1.65; margin-top:16px; }
+  .pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; }
+  .pill { border:1px solid var(--borda-forte); border-radius:100px; padding:6px 12px; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--texto-meio); }
+  form { margin-top:30px; display:flex; flex-direction:column; gap:14px; }
+  .field label { display:block; font-size:12px; color:var(--texto-meio); margin-bottom:7px; font-weight:500; }
+  .field input, .field select { width:100%; background:var(--cinza-1); border:1px solid var(--borda-forte); color:var(--branco); border-radius:4px; padding:15px 14px; font:inherit; font-size:16px; outline:none; appearance:none; }
+  .field select { background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%); background-position:calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size:5px 5px; background-repeat:no-repeat; }
+  .field input:focus, .field select:focus { border-color:var(--acento); }
+  .field.err input, .field.err select { border-color:#E5484D; }
+  .errmsg { font-size:12px; color:#FF8A8D; margin-top:6px; display:none; }
+  .field.err .errmsg { display:block; }
+  .btn { display:block; width:100%; border:0; border-radius:4px; padding:17px 22px; font:inherit; font-size:15px; font-weight:600; letter-spacing:.03em; cursor:pointer; text-align:center; text-decoration:none; transition:transform .15s, opacity .15s; }
+  .btn:active { transform:scale(.98); }
+  .btn-acento { background:var(--acento); color:var(--preto); }
+  .btn-outline { background:transparent; color:var(--branco); border:1px solid var(--borda-forte); }
+  .btn[disabled] { opacity:.5; cursor:default; }
+  .consent { font-size:12px; color:var(--texto-fraco); line-height:1.6; margin-top:4px; }
+  .screen { display:none; flex:1; flex-direction:column; }
+  .screen.on { display:flex; animation:in .35s ease; }
+  @keyframes in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .progress { height:3px; background:var(--cinza-2); border-radius:2px; overflow:hidden; margin-bottom:26px; }
+  .progress i { display:block; height:100%; background:var(--acento); width:0; transition:width .4s ease; }
+  .qtop { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .back { background:none; border:0; color:var(--texto-meio); font:inherit; font-size:13px; cursor:pointer; padding:6px 0; }
+  .back[hidden] { visibility:hidden; display:block; }
+  .opts { display:flex; flex-direction:column; gap:10px; margin-top:26px; }
+  .opt { text-align:left; background:var(--cinza-1); border:1px solid var(--borda); color:var(--branco); border-radius:4px; padding:17px 16px; font:inherit; font-size:15.5px; line-height:1.45; cursor:pointer; display:flex; gap:14px; align-items:flex-start; transition:border-color .15s, background .15s; }
+  .opt:hover { border-color:var(--borda-forte); }
+  .opt b { flex:none; width:24px; height:24px; border-radius:50%; border:1px solid var(--borda-forte); font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; color:var(--texto-meio); margin-top:1px; }
+  .opt.sel { border-color:var(--acento); background:#161a08; }
+  .opt.sel b { background:var(--acento); border-color:var(--acento); color:var(--preto); }
+  .hint { font-size:13px; color:var(--texto-fraco); margin-top:12px; }
+  .loading { align-items:center; justify-content:center; text-align:center; }
+  .spin { width:46px; height:46px; border-radius:50%; border:2px solid var(--cinza-2); border-top-color:var(--acento); animation:sp 0.9s linear infinite; margin-bottom:24px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  .score { display:flex; align-items:flex-end; gap:10px; margin:22px 0 6px; }
+  .score .n { font-size:96px; line-height:.85; font-weight:700; letter-spacing:-.04em; color:var(--acento); }
+  .score .of { font-size:22px; color:var(--texto-fraco); padding-bottom:8px; }
+  .level { font-size:24px; line-height:1.25; margin-top:8px; }
+  .card { background:var(--cinza-1); border:1px solid var(--borda); border-radius:4px; padding:22px 20px; margin-top:16px; }
+  .bars { display:flex; flex-direction:column; gap:16px; margin-top:16px; }
+  .bar .top { display:flex; justify-content:space-between; font-size:14px; margin-bottom:8px; }
+  .bar .top span { color:var(--texto-meio); }
+  .bar .track { height:6px; background:var(--cinza-2); border-radius:3px; overflow:hidden; }
+  .bar .track i { display:block; height:100%; border-radius:3px; background:var(--branco); width:0; transition:width .9s ease; }
+  .bar.low .track i { background:#E5484D; } .bar.mid .track i { background:#E8B341; } .bar.high .track i { background:var(--acento); }
+  .cost { margin-top:14px; padding-top:14px; border-top:1px solid var(--borda); }
+  .cost:first-of-type { border-top:0; padding-top:0; }
+  .cost h3 { font-size:15px; font-weight:600; margin-bottom:6px; }
+  .cost p { font-size:14.5px; line-height:1.65; color:var(--texto-meio); }
+  .cta { margin-top:22px; }
+  .cta p { color:var(--texto-meio); font-size:15px; line-height:1.65; margin:10px 0 18px; }
+  .sig { margin-top:26px; font-size:13px; color:var(--texto-fraco); line-height:1.6; }
+  footer { margin-top:auto; padding-top:34px; font-size:11px; color:var(--texto-fraco); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span>N</span>umit</div>
+    <div class="by">Gabriella Viana</div>
+  </header>
+
+  <!-- 1. CAPTURA -->
+  <section class="screen on" id="s-cap">
+    <div class="label">Teste · 2 minutos</div>
+    <div class="sep"></div>
+    <h1>Em que nível de <em>premium</em> está a sua clínica?</h1>
+    <p class="lead">Mármore e café espresso não seguram uma paciente de alto padrão. Responda 5 perguntas e receba uma nota de 0 a 10, com os pontos em que a experiência da sua clínica não acompanha o preço que você cobra.</p>
+    <div class="pills"><span class="pill">5 perguntas</span><span class="pill">Nota de 0 a 10</span><span class="pill">Resultado na hora</span></div>
+    <form id="capform" novalidate>
+      <div class="field" id="f-nome"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" placeholder="Dra. Ana Souza" /><div class="errmsg">Escreva seu nome.</div></div>
+      <div class="field" id="f-whatsapp"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" /><div class="errmsg">Confira o número com DDD.</div></div>
+      <div class="field" id="f-email"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@clinica.com.br" /><div class="errmsg">Confira o e-mail.</div></div>
+      <div class="field" id="f-esp"><label for="esp">Especialidade</label>
+        <select id="esp" name="especialidade">
+          <option value="">Selecione</option>
+          <option>Dermatologia</option><option>Cirurgia plástica</option><option>Ginecologia</option>
+          <option>Nutrologia ou endocrinologia</option><option>Oftalmologia</option><option>Odontologia</option>
+          <option>Outra especialidade</option><option>Sou gestora ou sócia da clínica</option>
+        </select><div class="errmsg">Escolha uma opção.</div></div>
+      <button class="btn btn-acento" type="submit" id="capbtn">Começar o teste</button>
+      <p class="consent">Seus dados ficam com a Numit e são usados para enviar o resultado e falar com você sobre ele. Nada de spam.</p>
+    </form>
+  </section>
+
+  <!-- 2. PERGUNTAS -->
+  <section class="screen" id="s-quiz">
+    <div class="progress"><i id="prog"></i></div>
+    <div class="qtop"><button class="back" id="back" type="button">← Voltar</button><div class="label" id="qlabel"></div></div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <p class="hint" id="qhint"></p>
+  </section>
+
+  <!-- 3. CARREGANDO -->
+  <section class="screen loading" id="s-load">
+    <div class="spin"></div>
+    <h2>Calculando a sua nota…</h2>
+    <p class="lead" style="margin-top:10px">Cruzando posicionamento, atendimento e relacionamento.</p>
+  </section>
+
+  <!-- 4. RESULTADO -->
+  <section class="screen" id="s-res">
+    <div class="label" id="r-hello"></div>
+    <div class="score"><div class="n" id="r-n">0</div><div class="of">/ 10</div></div>
+    <div class="level" id="r-level"></div>
+    <p class="lead" id="r-text"></p>
+
+    <div class="card">
+      <div class="label">Onde você está</div>
+      <div class="bars" id="r-bars"></div>
+    </div>
+
+    <div class="card" id="r-costs-card">
+      <div class="label" style="margin-bottom:14px">O que está custando pacientes de alto padrão</div>
+      <div id="r-costs"></div>
+    </div>
+
+    <div class="cta">
+      <h2>Quer saber exatamente <em>por onde começar</em>?</h2>
+      <p id="r-cta-text">No diagnóstico gratuito, eu e o time da Numit olhamos a sua operação com você e mostramos o que ajustar primeiro para a experiência da sua clínica acompanhar o preço que você cobra.</p>
+      <a class="btn btn-acento" id="r-agenda" href="#" target="_blank" rel="noopener">Agendar meu diagnóstico gratuito</a>
+    </div>
+    <p class="sig">“Para uma mulher que tem uma rotina extremamente exigente, conveniência também é luxo.”<br>Gabriella Viana, sócia e estrategista-chefe da Numit</p>
+  </section>
+
+  <footer>Numit · ecossistema de crescimento para clínicas médicas premium</footer>
+</div>
+
+<script>
+(function () {
+  const C = window.CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- perguntas (0, 1 ou 2 pontos cada; nota final de 0 a 10) ---------- */
+  const PILARES = { pos: "Posicionamento", atd: "Atendimento", rel: "Relacionamento" };
+  const Q = [
+    { id: "p1", pilar: "pos", label: "Posicionamento",
+      q: "Quem chega pelo Instagram da sua clínica encontra, antes de tudo…",
+      opts: [
+        ["Uma lista de procedimentos, valores ou promoções", 0],
+        ["Procedimentos explicados, com antes e depois", 1],
+        ["A médica, o jeito dela de cuidar e o tipo de paciente que ela atende", 2]],
+      custo: ["Você comunica um catálogo de procedimentos",
+        "Uma mulher que quer envelhecer bem não quer comprar uma ampola. Ela procura uma médica em quem confia para cuidar dela. Enquanto a clínica se apresenta como catálogo, a paciente compara preço."] },
+    { id: "p2", pilar: "atd", label: "Atendimento",
+      q: "Uma paciente manda mensagem às 19h de uma terça-feira. Quando ela recebe a primeira resposta?",
+      opts: [
+        ["No dia seguinte ou depois", 0],
+        ["Em algumas horas", 1],
+        ["Em minutos, mesmo fora do horário", 2]],
+      custo: ["A paciente espera para ser atendida",
+        "Para quem tem uma rotina exigente, esperar já é o primeiro sinal de que ali não é alto padrão. Cada hora sem resposta é a paciente conversando com outra clínica."] },
+    { id: "p3", pilar: "atd", label: "Atendimento",
+      q: "Ela pergunta: “quanto custa a consulta?”. O que a sua secretária responde?",
+      opts: [
+        ["Manda o valor", 0],
+        ["Manda o valor e explica como funciona a consulta", 1],
+        ["Entende o caso dela, mostra por que a clínica é o lugar certo e só então fala do valor", 2]],
+      custo: ["A consulta vira preço de tabela",
+        "Quando o valor vem antes de qualquer conexão, a paciente decide pela conta, não por você. A secretária responde mensagens, mas não conduz uma conversa."] },
+    { id: "p4", pilar: "atd", label: "Atendimento",
+      q: "Para conseguir agendar, a paciente precisa…",
+      opts: [
+        ["Perguntar tudo separado: valor, horários, endereço, forma de pagamento", 0],
+        ["Depende de quem está atendendo no dia", 1],
+        ["Quase nada: a secretária já envia tudo e oferece os melhores horários para ela", 2]],
+      custo: ["Agendar dá trabalho",
+        "Se a paciente precisa perguntar tudo separado, ela está trabalhando para conseguir ser atendida. Quem paga por conveniência não quer ter trabalho para agendar."] },
+    { id: "p5", pilar: "rel", label: "Relacionamento",
+      q: "Depois do procedimento, quando a clínica volta a falar com essa paciente?",
+      opts: [
+        ["Quando ela procura de novo ou quando tem uma campanha", 0],
+        ["No retorno marcado, mas sem um plano depois disso", 1],
+        ["Existe um plano de acompanhamento, com contatos definidos para cada paciente", 2]],
+      custo: ["A clínica esquece quem já conquistou",
+        "Muitas clínicas investem para conquistar a paciente e depois a equipe esquece que ela existe. Sem acompanhamento, quem já confiou em você vai embora sem ninguém perceber."] },
+    { id: "fat", pilar: null, label: "Para o seu diagnóstico",
+      q: "Qual é o faturamento mensal médio da clínica?",
+      hint: "Não entra na nota. Serve só para o diagnóstico ser do tamanho da sua operação.",
+      opts: [["Até R$ 50 mil", null], ["De R$ 50 a 150 mil", null], ["De R$ 150 a 300 mil", null], ["De R$ 300 a 600 mil", null], ["Acima de R$ 600 mil", null]] }
+  ];
+
+  const NIVEIS = [
+    { min: 0, nome: "Premium na <em>fachada</em>",
+      txt: "A sua clínica pode até parecer cara, mas a experiência ainda não sustenta o preço. A paciente de alto padrão percebe isso na primeira mensagem, e é aí que ela escolhe outra clínica." },
+    { min: 5, nome: "Premium <em>pela metade</em>",
+      txt: "Você já tem pontos de alto padrão, mas a paciente encontra atrito em algum lugar do caminho. É nesse atrito que a percepção de valor desaparece e a decisão vira preço." },
+    { min: 8, nome: "Premium <em>de verdade</em>",
+      txt: "A experiência acompanha o preço que você cobra. O desafio agora é crescer sem perder isso: com mais pacientes, é a estrutura que segura o padrão, não a boa vontade da equipe." }
+  ];
+
+  /* ---------- sessão, UTMs ---------- */
+  const qs = new URLSearchParams(location.search);
+  const UTM = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach(k => { if (qs.get(k)) UTM[k] = qs.get(k); });
+  const sessao = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+  const lead = {};
+  const resp = {};
+  let step = 0;
+
+  function send(etapa, extra) {
+    const data = Object.assign({ etapa, sessao, pagina: location.href.split("?")[0], enviado_em: new Date().toISOString() }, UTM, lead, extra || {});
+    try { localStorage.setItem("teste_premium_" + etapa, JSON.stringify(data)); } catch (e) {}
+    if (!C.WEBHOOK_URL) { console.warn("[teste] WEBHOOK_URL vazio, lead não enviado:", data); return; }
+    const body = new URLSearchParams(data);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(C.WEBHOOK_URL, body)) return;
+    } catch (e) {}
+    fetch(C.WEBHOOK_URL, { method: "POST", mode: "no-cors", body, keepalive: true }).catch(() => {});
+  }
+
+  /* ---------- pixel (opcional) ---------- */
+  function px(ev, params) { if (window.fbq) window.fbq("track", ev, params || {}); }
+  if (C.PIXEL_ID) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", C.PIXEL_ID); fbq("track", "PageView");
+  }
+
+  /* ---------- telas ---------- */
+  function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); }
+
+  /* ---------- captura ---------- */
+  const wa = $("whatsapp");
+  wa.addEventListener("input", () => {
+    let d = wa.value.replace(/\D/g, "").slice(0, 11);
+    if (d.length > 6) wa.value = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+    else if (d.length > 2) wa.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    else wa.value = d;
+  });
+  $("capform").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nome = $("nome").value.trim(), fone = wa.value.replace(/\D/g, ""), email = $("email").value.trim(), esp = $("esp").value;
+    const ok = { nome: nome.length >= 2, whatsapp: fone.length >= 10, email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), esp: !!esp };
+    $("f-nome").classList.toggle("err", !ok.nome); $("f-whatsapp").classList.toggle("err", !ok.whatsapp);
+    $("f-email").classList.toggle("err", !ok.email); $("f-esp").classList.toggle("err", !ok.esp);
+    if (!(ok.nome && ok.whatsapp && ok.email && ok.esp)) return;
+    Object.assign(lead, { nome, whatsapp: "55" + fone, email, especialidade: esp });
+    send("captura");
+    px("Lead");
+    step = 0; renderQ(); show("s-quiz");
+  });
+
+  /* ---------- perguntas ---------- */
+  function renderQ() {
+    const q = Q[step];
+    $("prog").style.width = (10 + (step / Q.length) * 90) + "%";
+    $("qlabel").textContent = q.pilar ? `${step + 1} de 5 · ${q.label}` : q.label;
+    $("qtext").textContent = q.q;
+    $("qhint").textContent = q.hint || "";
+    $("back").hidden = step === 0;
+    const box = $("opts"); box.innerHTML = "";
+    q.opts.forEach(([txt], i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (resp[q.id] === i ? " sel" : "");
+      b.innerHTML = `<b>${"ABCDE"[i]}</b><span></span>`; b.querySelector("span").textContent = txt;
+      b.addEventListener("click", () => pick(i, b));
+      box.appendChild(b);
+    });
+  }
+  let busy = false;
+  function pick(i, el) {
+    if (busy) return; busy = true;
+    resp[Q[step].id] = i;
+    document.querySelectorAll(".opt").forEach(o => o.classList.remove("sel")); el.classList.add("sel");
+    setTimeout(() => { busy = false; step++; if (step < Q.length) renderQ(); else finish(); }, 380);
+  }
+  $("back").addEventListener("click", () => { if (step > 0) { step--; renderQ(); } });
+
+  /* ---------- resultado ---------- */
+  function finish() {
+    $("prog").style.width = "100%";
+    show("s-load");
+    const pts = { pos: 0, atd: 0, rel: 0 }, max = { pos: 0, atd: 0, rel: 0 };
+    let nota = 0; const custos = []; const detalhe = {};
+    Q.forEach(q => {
+      const i = resp[q.id], [txt, p] = q.opts[i];
+      detalhe[q.id] = txt;
+      if (!q.pilar) return;
+      pts[q.pilar] += p; max[q.pilar] += 2; nota += p;
+      if (p < 2) custos.push({ p, c: q.custo });
+    });
+    const nivel = NIVEIS.filter(n => nota >= n.min).pop();
+    const nivelTxt = nivel.nome.replace(/<[^>]+>/g, "");
+    send("resultado", Object.assign({ nota, nivel: nivelTxt, pts_posicionamento: pts.pos, pts_atendimento: pts.atd, pts_relacionamento: pts.rel, faturamento: detalhe.fat }, detalhe));
+    px("CompleteRegistration", { value: nota });
+
+    const primeiro = (lead.nome || "").split(" ").filter(w => !/^(dra?|dr)\.?$/i.test(w))[0] || "";
+    $("r-hello").textContent = primeiro ? `${primeiro}, esta é a sua nota` : "A sua nota";
+    $("r-level").innerHTML = nivel.nome;
+    $("r-text").textContent = nivel.txt;
+    const bars = $("r-bars"); bars.innerHTML = "";
+    Object.keys(PILARES).forEach(k => {
+      const r = pts[k] / max[k], cls = r >= .99 ? "high" : r >= .5 ? "mid" : "low";
+      const st = cls === "high" ? "no padrão" : cls === "mid" ? "com atrito" : "crítico";
+      const d = document.createElement("div"); d.className = "bar " + cls;
+      d.innerHTML = `<div class="top"><strong>${PILARES[k]}</strong><span>${st}</span></div><div class="track"><i data-w="${Math.max(6, r * 100)}"></i></div>`;
+      bars.appendChild(d);
+    });
+    const cb = $("r-costs"); cb.innerHTML = "";
+    custos.sort((a, b) => a.p - b.p).forEach(({ c }) => {
+      const d = document.createElement("div"); d.className = "cost";
+      d.innerHTML = "<h3></h3><p></p>"; d.querySelector("h3").textContent = c[0]; d.querySelector("p").textContent = c[1];
+      cb.appendChild(d);
+    });
+    $("r-costs-card").style.display = custos.length ? "" : "none";
+
+    const a = $("r-agenda");
+    if (C.AGENDA_URL) {
+      let url = C.AGENDA_URL;
+      if (/calendly\.com/.test(url)) {
+        const u = new URL(url); u.searchParams.set("name", lead.nome || ""); u.searchParams.set("email", lead.email || "");
+        u.searchParams.set("a1", lead.whatsapp || ""); url = u.toString();
+      }
+      a.href = url;
+    } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
+    a.addEventListener("click", () => { send("clicou_agendar", { nota, nivel: nivelTxt }); px("Schedule"); });
+
+    setTimeout(() => {
+      show("s-res");
+      let n = 0; const el = $("r-n");
+      const t = setInterval(() => { el.textContent = n; if (n >= nota) clearInterval(t); n++; }, 90);
+      setTimeout(() => document.querySelectorAll(".track i").forEach(i => i.style.width = i.dataset.w + "%"), 150);
+    }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
