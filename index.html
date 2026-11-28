@@ -85,6 +85,23 @@
   .bar .track { height:6px; background:var(--cinza-2); border-radius:3px; overflow:hidden; }
   .bar .track i { display:block; height:100%; border-radius:3px; background:var(--branco); width:0; transition:width .9s ease; }
   .bar.low .track i { background:rgba(200,217,58,.35); } .bar.mid .track i { background:rgba(200,217,58,.65); } .bar.high .track i { background:var(--acento); }
+  .scale { display:grid; grid-template-columns:5fr 3fr 2fr 1fr; gap:4px; margin:18px 0 6px; }
+  .scale div { position:relative; height:6px; border-radius:3px; background:var(--cinza-2); }
+  .scale div.on { background:var(--acento); }
+  .scale span { position:absolute; top:12px; left:0; font-size:10.5px; color:var(--texto-fraco); white-space:nowrap; letter-spacing:.02em; }
+  .scale div.on span { color:var(--branco); font-weight:600; }
+  .scale { margin-bottom:34px; }
+  .gapintro { font-size:14.5px; line-height:1.65; color:var(--texto-meio); margin:10px 0 4px; }
+  .gap { margin-top:18px; padding-top:18px; border-top:1px solid var(--borda); }
+  .gap .row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+  .gap .pil { font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--texto-fraco); }
+  .gap .plus { font-size:12px; font-weight:700; color:var(--preto); background:var(--acento); border-radius:100px; padding:3px 10px; white-space:nowrap; }
+  .gap h3 { font-size:16px; font-weight:600; line-height:1.35; margin-bottom:10px; }
+  .gap .hoje { font-size:13.5px; color:var(--texto-meio); background:var(--cinza-2); border-radius:4px; padding:10px 12px; margin-bottom:10px; line-height:1.5; }
+  .gap .hoje b { color:var(--branco); font-weight:600; }
+  .gap p { font-size:14.5px; line-height:1.65; color:var(--texto-meio); }
+  .gap p + p { margin-top:8px; }
+  .gap p strong { color:var(--branco); font-weight:600; }
   .tag { display:inline-block; border-radius:100px; padding:4px 10px; font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px; }
   .tag.op { background:rgba(200,217,58,.12); border:1px solid rgba(200,217,58,.25); color:var(--acento); }
   .tag.ok { background:rgba(255,255,255,.06); color:var(--texto-meio); }
@@ -149,16 +166,23 @@
     <div class="label" id="r-hello"></div>
     <div class="score"><div class="n" id="r-n">0</div><div class="of">/ 10</div></div>
     <div class="level" id="r-level"></div>
+    <div class="scale" id="r-scale"></div>
     <p class="lead" id="r-text"></p>
 
     <div class="card">
-      <div class="label">A jornada da paciente na sua clínica</div>
+      <div class="label">Por que a sua nota é <span id="r-n2"></span></div>
       <div class="bars" id="r-bars"></div>
     </div>
 
-    <div class="card" id="r-costs-card">
-      <div class="label" style="margin-bottom:14px">O que a paciente de alto padrão busca</div>
-      <div id="r-costs"></div>
+    <div class="card" id="r-gap-card">
+      <div class="label">O que falta para chegar a 10</div>
+      <p class="gapintro" id="r-gapintro"></p>
+      <div id="r-gaps"></div>
+    </div>
+
+    <div class="card" id="r-ok-card">
+      <div class="label" style="margin-bottom:14px">O que você já entrega</div>
+      <div id="r-oks"></div>
     </div>
 
     <div class="cta">
@@ -186,6 +210,8 @@
         ["Os procedimentos e tratamentos que a clínica oferece", 0],
         ["Os resultados e a explicação de cada tratamento", 1],
         ["A médica, a forma como ela cuida e o tipo de paciente que ela atende", 2]],
+      por: "Quando a comunicação mostra primeiro os procedimentos, a paciente compara a sua clínica com outras pelo que é igual entre elas: o procedimento e o valor. A paciente de alto padrão escolhe pela confiança na médica, e é isso que precisa aparecer primeiro.",
+      n10: "Quem chega ao seu perfil entende em segundos quem é a médica, como ela pensa o cuidado e para quem ela trabalha. Os procedimentos aparecem como consequência desse cuidado, nunca como vitrine.",
       ins: ["Ela escolhe uma médica, não um procedimento",
         "A paciente de alto padrão não chega procurando uma ampola ou um protocolo. Ela procura alguém em quem confiar para cuidar dela ao longo dos anos. Quando a comunicação mostra o seu jeito de cuidar e para quem você trabalha, ela se reconhece antes mesmo da primeira mensagem."] },
     { id: "p2", pilar: "con", label: "Converter",
@@ -194,6 +220,8 @@
         ["No dia seguinte, no horário comercial", 0],
         ["Em algumas horas", 1],
         ["Em poucos minutos", 2]],
+      por: "A paciente de alto padrão costuma procurar no intervalo da rotina dela, muitas vezes à noite. Quando a resposta chega horas depois, o momento de decisão já passou e ela pode ter conversado com outra clínica.",
+      n10: "Existe uma regra clara de tempo de resposta, inclusive fora do horário comercial, e a primeira mensagem já é acolhedora e chama a paciente pelo nome.",
       ins: ["Para ela, tempo é o maior luxo",
         "Quem tem uma rotina exigente valoriza ser atendida no momento em que decidiu procurar. Uma resposta rápida e cuidadosa já mostra o padrão da experiência que ela vai ter na clínica."] },
     { id: "p3", pilar: "con", label: "Converter",
@@ -202,6 +230,8 @@
         ["A secretária informa o valor da consulta", 0],
         ["Informa o valor e explica como funciona a consulta", 1],
         ["Primeiro entende o que ela busca, depois apresenta a consulta e o valor", 2]],
+      por: "Quando o valor vem antes de a secretária entender o que a paciente busca, a conversa vira uma cotação. Sem contexto, ela compara números em vez de comparar cuidado.",
+      n10: "A secretária pergunta o que trouxe a paciente, conecta essa necessidade à experiência da médica e só então apresenta a consulta e o investimento.",
       ins: ["Ela quer ser entendida antes de ouvir o valor",
         "Quando a secretária pergunta o que trouxe a paciente e conecta isso ao cuidado da médica, o valor da consulta passa a fazer sentido. A conversa deixa de ser uma cotação e vira o começo do tratamento."] },
     { id: "p4", pilar: "con", label: "Converter",
@@ -210,6 +240,8 @@
         ["Aos poucos, conforme ela vai perguntando", 0],
         ["Varia conforme quem está atendendo", 1],
         ["A secretária já envia tudo e sugere os melhores horários para ela", 2]],
+      por: "Cada pergunta que a paciente precisa fazer é uma pausa na decisão. Para quem valoriza conveniência, o esforço para agendar já sinaliza como vai ser o resto da experiência.",
+      n10: "Uma única mensagem traz como funciona a consulta, o investimento, as políticas de remarcação e as melhores opções de horário, e termina conduzindo para o próximo passo.",
       ins: ["Conveniência também é luxo",
         "Receber tudo de uma vez (como funciona a consulta, o investimento, as políticas e os melhores horários) poupa a paciente de perguntar item por item. Quanto mais fácil agendar, mais ela sente que está no lugar certo."] },
     { id: "p5", pilar: "ret", label: "Reter",
@@ -218,21 +250,25 @@
         ["Quando ela volta a procurar a clínica ou em datas especiais", 0],
         ["No retorno marcado", 1],
         ["Existe um acompanhamento planejado para cada paciente", 2]],
+      por: "Sem um acompanhamento planejado, o contato depois do procedimento depende da memória da equipe ou de uma campanha. A paciente que já confiou em você fica sem um próximo passo claro.",
+      n10: "Cada paciente sai com um plano de cuidado, retornos organizados e pontos de contato definidos. A clínica fala com ela pelo que faz sentido para ela, não só quando tem uma campanha.",
       ins: ["Ela permanece onde se sente acompanhada",
         "Depois do procedimento, a paciente de alto padrão espera continuidade: retornos organizados, um plano de cuidado e contatos que fazem sentido para ela. É isso que transforma uma consulta em um relacionamento de anos."] },
     { id: "fat", pilar: null, label: "Para o seu diagnóstico",
       q: "Qual é o faturamento mensal médio da clínica?",
       hint: "Não entra na nota. Serve só para o diagnóstico ser do tamanho da sua operação.",
-      opts: [["Até R$ 50 mil", null], ["De R$ 50 a 150 mil", null], ["De R$ 150 a 300 mil", null], ["De R$ 300 a 600 mil", null], ["Acima de R$ 600 mil", null]] }
+      opts: [["Até R$ 50 mil", null], ["De R$ 50 a 150 mil", null], ["De R$ 150 a 300 mil", null], ["De R$ 300 a 600 mil", null], ["Acima de R$ 600 mil", null], ["Prefiro não informar", null]] }
   ];
 
   const NIVEIS = [
-    { min: 0, nome: "Nível <em>essencial</em>",
-      txt: "Sua clínica tem a base para receber pacientes de alto padrão. O próximo passo é estruturar a jornada dela, da primeira mensagem ao acompanhamento depois do procedimento. Abaixo estão os pontos que mais fazem diferença para esse perfil de paciente." },
-    { min: 5, nome: "Nível <em>em ascensão</em>",
-      txt: "Você já entrega parte do que a paciente de alto padrão busca. Com alguns ajustes na jornada, ela passa a escolher, agendar e permanecer na sua clínica com muito mais naturalidade." },
-    { min: 8, nome: "Nível <em>alto padrão</em>",
-      txt: "A jornada da sua clínica já conversa com o que a paciente de alto padrão busca. O desafio agora é manter esse padrão enquanto a clínica cresce, com processos que não dependam só da boa vontade da equipe." }
+    { min: 0, nome: "Jornada <em>em construção</em>", faixa: "0 a 4",
+      txt: (n) => `Uma nota ${n} mostra que a paciente de alto padrão ainda encontra mais esforço do que facilidade no caminho até a sua clínica. Isso não diz nada sobre a qualidade do seu trabalho como médica: diz que a jornada da paciente ainda não foi desenhada para esse perfil. Cada ponto que falta é estrutura, e estrutura se constrói.` },
+    { min: 5, nome: "Jornada <em>em desenvolvimento</em>", faixa: "5 a 7",
+      txt: (n) => `Com nota ${n}, a sua clínica já acerta em partes importantes da jornada, mas a paciente de alto padrão ainda encontra atrito entre conhecer você, agendar e permanecer. São esses pontos que fazem uma paciente escolher outra clínica, mesmo admirando o seu trabalho.` },
+    { min: 8, nome: "Jornada <em>avançada</em>", faixa: "8 e 9",
+      txt: (n) => `Com nota ${n}, a jornada da sua clínica já conversa com o que a paciente de alto padrão busca. O que separa você do 10 são detalhes, e no alto padrão são justamente os detalhes que a paciente percebe e comenta.` },
+    { min: 10, nome: "Jornada de <em>alto padrão</em>", faixa: "10",
+      txt: () => "A jornada da sua clínica entrega o que a paciente de alto padrão busca em cada etapa. O desafio agora é manter esse padrão enquanto a clínica cresce, com processos que não dependam só da boa vontade da equipe." }
   ];
 
   /* ---------- sessão, UTMs ---------- */
@@ -300,7 +336,7 @@
     q.opts.forEach(([txt], i) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "opt" + (resp[q.id] === i ? " sel" : "");
-      b.innerHTML = `<b>${"ABCDE"[i]}</b><span></span>`; b.querySelector("span").textContent = txt;
+      b.innerHTML = `<b>${"ABCDEF"[i]}</b><span></span>`; b.querySelector("span").textContent = txt;
       b.addEventListener("click", () => pick(i, b));
       box.appendChild(b);
     });
@@ -325,33 +361,57 @@
       detalhe[q.id] = txt;
       if (!q.pilar) return;
       pts[q.pilar] += p; max[q.pilar] += 2; nota += p;
-      insights.push({ p, c: q.ins });
+      insights.push({ p, q, resp: txt });
     });
     const nivel = NIVEIS.filter(n => nota >= n.min).pop();
     const nivelTxt = nivel.nome.replace(/<[^>]+>/g, "");
+    const nIdx = NIVEIS.indexOf(nivel);
     send("resultado", Object.assign({ nota, nivel: nivelTxt, pts_atrair: pts.atr, pts_converter: pts.con, pts_reter: pts.ret, faturamento: detalhe.fat }, detalhe));
     px("CompleteRegistration", { value: nota });
 
     const primeiro = (lead.nome || "").split(" ").filter(w => !/^(dra?|dr)\.?$/i.test(w))[0] || "";
     $("r-hello").textContent = primeiro ? `${primeiro}, este é o seu resultado` : "O seu resultado";
     $("r-level").innerHTML = nivel.nome;
-    $("r-text").textContent = nivel.txt;
+    $("r-text").textContent = nivel.txt(nota);
+    $("r-n2").textContent = nota;
+    $("r-scale").innerHTML = NIVEIS.map((n, i) => `<div class="${i === nIdx ? "on" : ""}"><span>${n.faixa}</span></div>`).join("");
     const bars = $("r-bars"); bars.innerHTML = "";
     Object.keys(PILARES).forEach(k => {
       const r = pts[k] / max[k], cls = r >= .99 ? "high" : r >= .5 ? "mid" : "low";
       const st = cls === "high" ? "consolidado" : cls === "mid" ? "em evolução" : "maior oportunidade";
       const d = document.createElement("div"); d.className = "bar " + cls;
-      d.innerHTML = `<div class="top"><strong>${PILARES[k]}</strong><span>${st}</span></div><div class="track"><i data-w="${Math.max(6, r * 100)}"></i></div>`;
+      d.innerHTML = `<div class="top"><strong>${PILARES[k]}</strong><span>${pts[k]} de ${max[k]} pontos · ${st}</span></div><div class="track"><i data-w="${Math.max(6, r * 100)}"></i></div>`;
       bars.appendChild(d);
     });
-    const cb = $("r-costs"); cb.innerHTML = "";
-    insights.sort((a, b) => a.p - b.p).forEach(({ p, c }) => {
-      const d = document.createElement("div"); d.className = "cost";
-      d.innerHTML = '<span class="tag"></span><h3></h3><p></p>';
-      const t = d.querySelector(".tag"); t.className = "tag " + (p < 2 ? "op" : "ok"); t.textContent = p < 2 ? "Oportunidade" : "Você já entrega isso";
-      d.querySelector("h3").textContent = c[0]; d.querySelector("p").textContent = c[1];
-      cb.appendChild(d);
+    const falta = 10 - nota;
+    const gaps = insights.filter(x => x.p < 2).sort((a, b) => a.p - b.p);
+    const oks = insights.filter(x => x.p === 2);
+    $("r-gapintro").textContent = falta === 1
+      ? "Falta 1 ponto para o 10. Ele está aqui:"
+      : `Faltam ${falta} pontos para o 10. Eles estão nestas ${gaps.length} etapas da jornada, da que mais soma para a que menos soma:`;
+    const gb = $("r-gaps"); gb.innerHTML = "";
+    gaps.forEach(({ p, q, resp }) => {
+      const d = document.createElement("div"); d.className = "gap";
+      const ganho = 2 - p;
+      d.innerHTML = `<div class="row"><span class="pil"></span><span class="plus">+${ganho} ${ganho > 1 ? "pontos" : "ponto"}</span></div>
+        <h3></h3><div class="hoje">Hoje: <b></b></div><p class="por"></p><p class="n10"><strong>No nível 10: </strong><span></span></p>`;
+      d.querySelector(".pil").textContent = PILARES[q.pilar];
+      d.querySelector("h3").textContent = q.ins[0];
+      d.querySelector(".hoje b").textContent = resp;
+      d.querySelector(".por").textContent = q.por;
+      d.querySelector(".n10 span").textContent = q.n10;
+      gb.appendChild(d);
     });
+    $("r-gap-card").style.display = gaps.length ? "" : "none";
+    const ob = $("r-oks"); ob.innerHTML = "";
+    oks.forEach(({ q }) => {
+      const d = document.createElement("div"); d.className = "cost";
+      d.innerHTML = '<span class="tag ok"></span><h3></h3><p></p>';
+      d.querySelector(".tag").textContent = PILARES[q.pilar];
+      d.querySelector("h3").textContent = q.ins[0]; d.querySelector("p").textContent = q.ins[1];
+      ob.appendChild(d);
+    });
+    $("r-ok-card").style.display = oks.length ? "" : "none";
 
     const a = $("r-agenda");
     if (C.AGENDA_URL) {
