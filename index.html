@@ -150,8 +150,8 @@
     <div class="progress"><i id="prog"></i></div>
     <div class="qtop"><button class="back" id="back" type="button">← Voltar</button><div class="label" id="qlabel"></div></div>
     <h2 id="qtext"></h2>
-    <div class="opts" id="opts"></div>
     <p class="hint" id="qhint"></p>
+    <div class="opts" id="opts"></div>
   </section>
 
   <!-- 3. CARREGANDO -->
@@ -203,54 +203,48 @@
 
   /* ---------- perguntas (0, 1 ou 2 pontos cada; nota final de 0 a 10) ---------- */
   const PILARES = { atr: "Atrair", con: "Converter", ret: "Reter" };
+  const NS = "Não sei dizer";   // "não sei" vale 0 e vira insight no resultado
   const Q = [
     { id: "p1", pilar: "atr", label: "Atrair",
-      q: "Quem conhece a sua clínica pelo Instagram encontra, em primeiro lugar…",
-      opts: [
-        ["Os procedimentos e tratamentos que a clínica oferece", 0],
-        ["Os resultados e a explicação de cada tratamento", 1],
-        ["A médica, a forma como ela cuida e o tipo de paciente que ela atende", 2]],
-      por: "Quando a comunicação mostra primeiro os procedimentos, a paciente compara a sua clínica com outras pelo que é igual entre elas: o procedimento e o valor. A paciente de alto padrão escolhe pela confiança na médica, e é isso que precisa aparecer primeiro.",
-      n10: "Quem chega ao seu perfil entende em segundos quem é a médica, como ela pensa o cuidado e para quem ela trabalha. Os procedimentos aparecem como consequência desse cuidado, nunca como vitrine.",
+      ctx: "Posts sobre a médica, entre os últimos 9:",
+      q: "Abra o Instagram da clínica e olhe os últimos 9 posts. Quantos falam da médica, do jeito dela cuidar ou do tipo de paciente que ela atende, sem ser sobre um procedimento?",
+      opts: [["Nenhum ou 1", 0], ["De 2 a 4", 1], ["5 ou mais", 2], [NS, 0, 1]],
+      por: "Quando a maior parte da comunicação mostra procedimentos, a paciente compara a sua clínica com outras pelo que é igual entre elas: o procedimento e o valor. A paciente de alto padrão escolhe pela confiança na médica, e é isso que precisa aparecer primeiro.",
+      n10: "Quem chega ao seu perfil entende em segundos quem é a médica, como ela pensa o cuidado e para quem ela trabalha. A maioria dos posts fala disso, e os procedimentos aparecem como consequência desse cuidado, nunca como vitrine.",
       ins: ["Ela escolhe uma médica, não um procedimento",
         "A paciente de alto padrão não chega procurando uma ampola ou um protocolo. Ela procura alguém em quem confiar para cuidar dela ao longo dos anos. Quando a comunicação mostra o seu jeito de cuidar e para quem você trabalha, ela se reconhece antes mesmo da primeira mensagem."] },
     { id: "p2", pilar: "con", label: "Converter",
-      q: "Uma paciente manda mensagem às 19h de uma terça-feira. Em quanto tempo ela costuma receber a primeira resposta?",
-      opts: [
-        ["No dia seguinte, no horário comercial", 0],
-        ["Em algumas horas", 1],
-        ["Em poucos minutos", 2]],
-      por: "A paciente de alto padrão costuma procurar no intervalo da rotina dela, muitas vezes à noite. Quando a resposta chega horas depois, o momento de decisão já passou e ela pode ter conversado com outra clínica.",
-      n10: "Existe uma regra clara de tempo de resposta, inclusive fora do horário comercial, e a primeira mensagem já é acolhedora e chama a paciente pelo nome.",
+      ctx: "Primeira resposta a uma mensagem às 21h:",
+      q: "Se uma paciente mandar mensagem para a sua clínica hoje às 21h, quando ela recebe a primeira resposta?",
+      opts: [["Na manhã seguinte, quando a secretária chega", 0], ["Em algumas horas, se alguém vir pelo celular", 1],
+             ["Em poucos minutos, porque existe um tempo máximo de resposta definido, inclusive à noite", 2], [NS, 0, 1]],
+      por: "A paciente de alto padrão costuma procurar no intervalo da rotina dela, muitas vezes à noite. Se a resposta só chega na manhã seguinte, o momento de decisão já passou e ela pode ter conversado com outra clínica.",
+      n10: "Existe um tempo máximo de resposta definido, inclusive à noite e no fim de semana, e alguém confere se ele é cumprido. A primeira mensagem já chama a paciente pelo nome e pergunta o que ela busca.",
       ins: ["Para ela, tempo é o maior luxo",
         "Quem tem uma rotina exigente valoriza ser atendida no momento em que decidiu procurar. Uma resposta rápida e cuidadosa já mostra o padrão da experiência que ela vai ter na clínica."] },
     { id: "p3", pilar: "con", label: "Converter",
-      q: "Ela pergunta: “quanto custa a consulta?”. Como a conversa costuma seguir?",
-      opts: [
-        ["A secretária informa o valor da consulta", 0],
-        ["Informa o valor e explica como funciona a consulta", 1],
-        ["Primeiro entende o que ela busca, depois apresenta a consulta e o valor", 2]],
+      ctx: "Conversas em que a secretária entendeu a paciente antes do valor:",
+      q: "Pense nas últimas 5 conversas em que uma paciente perguntou o valor da consulta. Em quantas a secretária perguntou o que ela buscava antes de falar o valor?",
+      opts: [["Em nenhuma ou em 1", 0], ["Em 2 ou 3", 1], ["Em 4 ou 5", 2], ["Não leio as conversas da secretária", 0, 1]],
       por: "Quando o valor vem antes de a secretária entender o que a paciente busca, a conversa vira uma cotação. Sem contexto, ela compara números em vez de comparar cuidado.",
-      n10: "A secretária pergunta o que trouxe a paciente, conecta essa necessidade à experiência da médica e só então apresenta a consulta e o investimento.",
+      n10: "Em toda conversa, a secretária pergunta o que trouxe a paciente, conecta essa necessidade à experiência da médica e só então apresenta a consulta e o investimento. E alguém lê uma amostra dessas conversas toda semana.",
       ins: ["Ela quer ser entendida antes de ouvir o valor",
         "Quando a secretária pergunta o que trouxe a paciente e conecta isso ao cuidado da médica, o valor da consulta passa a fazer sentido. A conversa deixa de ser uma cotação e vira o começo do tratamento."] },
     { id: "p4", pilar: "con", label: "Converter",
-      q: "Na hora de agendar, como a paciente recebe as informações?",
-      opts: [
-        ["Aos poucos, conforme ela vai perguntando", 0],
-        ["Varia conforme quem está atendendo", 1],
-        ["A secretária já envia tudo e sugere os melhores horários para ela", 2]],
-      por: "Cada pergunta que a paciente precisa fazer é uma pausa na decisão. Para quem valoriza conveniência, o esforço para agendar já sinaliza como vai ser o resto da experiência.",
-      n10: "Uma única mensagem traz como funciona a consulta, o investimento, as políticas de remarcação e as melhores opções de horário, e termina conduzindo para o próximo passo.",
+      ctx: "A mensagem com o valor termina com:",
+      q: "Quando a secretária envia o valor da consulta, como essa mensagem costuma terminar?",
+      opts: [["“Qualquer dúvida, estou à disposição”", 0], ["Perguntando se a paciente quer agendar", 1],
+             ["Já oferecendo duas opções de horário para ela escolher", 2], [NS, 0, 1]],
+      por: "“Qualquer dúvida, estou à disposição” devolve a decisão para a paciente, e quem precisa decidir sozinha costuma deixar para depois. Para quem valoriza conveniência, cada passo a mais é um motivo para adiar.",
+      n10: "A mensagem já traz como funciona a consulta, o investimento e as políticas de remarcação, e termina com duas opções de horário para ela escolher. A secretária conduz para o próximo passo em vez de esperar a paciente decidir.",
       ins: ["Conveniência também é luxo",
         "Receber tudo de uma vez (como funciona a consulta, o investimento, as políticas e os melhores horários) poupa a paciente de perguntar item por item. Quanto mais fácil agendar, mais ela sente que está no lugar certo."] },
     { id: "p5", pilar: "ret", label: "Reter",
-      q: "Depois do procedimento, como acontece o contato com essa paciente?",
-      opts: [
-        ["Quando ela volta a procurar a clínica ou em datas especiais", 0],
-        ["No retorno marcado", 1],
-        ["Existe um acompanhamento planejado para cada paciente", 2]],
-      por: "Sem um acompanhamento planejado, o contato depois do procedimento depende da memória da equipe ou de uma campanha. A paciente que já confiou em você fica sem um próximo passo claro.",
+      ctx: "Pacientes acompanhadas 6 meses depois do procedimento:",
+      q: "Pense nas pacientes que fizeram um procedimento com você há uns 6 meses. Quantas receberam algum contato da clínica desde então que não fosse campanha ou promoção?",
+      opts: [["Poucas ou nenhuma", 0], ["Algumas, quando a equipe lembra", 1],
+             ["Todas, porque existe um plano de acompanhamento com datas definidas", 2], [NS, 0, 1]],
+      por: "Sem um plano, o contato depois do procedimento depende da memória da equipe ou de uma campanha. A paciente que já confiou em você fica sem um próximo passo, e quem fica sem próximo passo acaba procurando outra clínica.",
       n10: "Cada paciente sai com um plano de cuidado, retornos organizados e pontos de contato definidos. A clínica fala com ela pelo que faz sentido para ela, não só quando tem uma campanha.",
       ins: ["Ela permanece onde se sente acompanhada",
         "Depois do procedimento, a paciente de alto padrão espera continuidade: retornos organizados, um plano de cuidado e contatos que fazem sentido para ela. É isso que transforma uma consulta em um relacionamento de anos."] },
@@ -330,7 +324,7 @@
     $("prog").style.width = (10 + (step / Q.length) * 90) + "%";
     $("qlabel").textContent = q.pilar ? `${step + 1} de 5 · ${q.label}` : q.label;
     $("qtext").textContent = q.q;
-    $("qhint").textContent = q.hint || "";
+    $("qhint").textContent = q.hint || (step === 0 ? "Responda pelo que acontece hoje na sua clínica, não pelo que deveria acontecer. Se não souber, marque “não sei”: isso também diz muito." : "");
     $("back").hidden = step === 0;
     const box = $("opts"); box.innerHTML = "";
     q.opts.forEach(([txt], i) => {
@@ -361,7 +355,7 @@
       detalhe[q.id] = txt;
       if (!q.pilar) return;
       pts[q.pilar] += p; max[q.pilar] += 2; nota += p;
-      insights.push({ p, q, resp: txt });
+      insights.push({ p, q, resp: txt, ns: !!q.opts[i][2] });
     });
     const nivel = NIVEIS.filter(n => nota >= n.min).pop();
     const nivelTxt = nivel.nome.replace(/<[^>]+>/g, "");
@@ -390,16 +384,20 @@
       ? "Falta 1 ponto para o 10. Ele está aqui:"
       : `Faltam ${falta} pontos para o 10. Eles estão nestas ${gaps.length} etapas da jornada, da que mais soma para a que menos soma:`;
     const gb = $("r-gaps"); gb.innerHTML = "";
-    gaps.forEach(({ p, q, resp }) => {
+    gaps.forEach(({ p, q, resp, ns }) => {
       const d = document.createElement("div"); d.className = "gap";
       const ganho = 2 - p;
       d.innerHTML = `<div class="row"><span class="pil"></span><span class="plus">+${ganho} ${ganho > 1 ? "pontos" : "ponto"}</span></div>
-        <h3></h3><div class="hoje">Hoje: <b></b></div><p class="por"></p><p class="n10"><strong>No nível 10: </strong><span></span></p>`;
+        <h3></h3><div class="hoje">Hoje · <span class="cx"></span> <b></b></div><p class="nsx"></p><p class="por"></p><p class="n10"><strong>No nível 10: </strong><span></span></p>`;
       d.querySelector(".pil").textContent = PILARES[q.pilar];
       d.querySelector("h3").textContent = q.ins[0];
-      d.querySelector(".hoje b").textContent = resp;
+      d.querySelector(".hoje .cx").textContent = q.ctx;
+      d.querySelector(".hoje b").textContent = resp.replace(/^“|”$/g, "").replace(/^./, c => c.toLowerCase());
+      const nsx = d.querySelector(".nsx");
+      if (ns) nsx.innerHTML = "<strong>Não saber já é um diagnóstico.</strong> O que ninguém acompanha na clínica acaba dependendo da sorte, e com a paciente de alto padrão a sorte custa caro.";
+      else nsx.remove();
       d.querySelector(".por").textContent = q.por;
-      d.querySelector(".n10 span").textContent = q.n10;
+      d.querySelector(".n10 span").textContent = q.n10.replace(/^./, c => c.toLowerCase());
       gb.appendChild(d);
     });
     $("r-gap-card").style.display = gaps.length ? "" : "none";
