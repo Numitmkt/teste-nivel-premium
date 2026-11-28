@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Teste: em que nível de premium está a sua clínica? · Numit</title>
-<meta name="description" content="5 perguntas, 2 minutos. Receba uma nota de 0 a 10 e veja onde a experiência da sua clínica não acompanha o preço que você cobra." />
+<meta name="description" content="5 perguntas, 2 minutos. Descubra o que a paciente de alto padrão busca para escolher, agendar e permanecer na sua clínica." />
 <meta property="og:title" content="Em que nível de premium está a sua clínica?" />
-<meta property="og:description" content="5 perguntas, 2 minutos. Uma nota de 0 a 10 e os pontos que estão custando pacientes de alto padrão." />
+<meta property="og:description" content="5 perguntas, 2 minutos. Sua nota de 0 a 10 e os próximos passos para atrair, converter e reter pacientes de alto padrão." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet" />
@@ -84,7 +84,10 @@
   .bar .top span { color:var(--texto-meio); }
   .bar .track { height:6px; background:var(--cinza-2); border-radius:3px; overflow:hidden; }
   .bar .track i { display:block; height:100%; border-radius:3px; background:var(--branco); width:0; transition:width .9s ease; }
-  .bar.low .track i { background:#E5484D; } .bar.mid .track i { background:#E8B341; } .bar.high .track i { background:var(--acento); }
+  .bar.low .track i { background:rgba(200,217,58,.35); } .bar.mid .track i { background:rgba(200,217,58,.65); } .bar.high .track i { background:var(--acento); }
+  .tag { display:inline-block; border-radius:100px; padding:4px 10px; font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px; }
+  .tag.op { background:rgba(200,217,58,.12); border:1px solid rgba(200,217,58,.25); color:var(--acento); }
+  .tag.ok { background:rgba(255,255,255,.06); color:var(--texto-meio); }
   .cost { margin-top:14px; padding-top:14px; border-top:1px solid var(--borda); }
   .cost:first-of-type { border-top:0; padding-top:0; }
   .cost h3 { font-size:15px; font-weight:600; margin-bottom:6px; }
@@ -107,8 +110,8 @@
     <div class="label">Teste · 2 minutos</div>
     <div class="sep"></div>
     <h1>Em que nível de <em>premium</em> está a sua clínica?</h1>
-    <p class="lead">Mármore e café espresso não seguram uma paciente de alto padrão. Responda 5 perguntas e receba uma nota de 0 a 10, com os pontos em que a experiência da sua clínica não acompanha o preço que você cobra.</p>
-    <div class="pills"><span class="pill">5 perguntas</span><span class="pill">Nota de 0 a 10</span><span class="pill">Resultado na hora</span></div>
+    <p class="lead">Descubra o que uma paciente de alto padrão busca em cada etapa: como ela escolhe uma clínica, o que faz ela agendar e o que faz ela permanecer. São 5 perguntas e, no final, você recebe a sua nota de 0 a 10 com os próximos passos.</p>
+    <div class="pills"><span class="pill">5 perguntas</span><span class="pill">Nota de 0 a 10</span><span class="pill">Próximos passos na hora</span></div>
     <form id="capform" novalidate>
       <div class="field" id="f-nome"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" placeholder="Dra. Ana Souza" /><div class="errmsg">Escreva seu nome.</div></div>
       <div class="field" id="f-whatsapp"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" /><div class="errmsg">Confira o número com DDD.</div></div>
@@ -121,7 +124,7 @@
           <option>Outra especialidade</option><option>Sou gestora ou sócia da clínica</option>
         </select><div class="errmsg">Escolha uma opção.</div></div>
       <button class="btn btn-acento" type="submit" id="capbtn">Começar o teste</button>
-      <p class="consent">Seus dados ficam com a Numit e são usados para enviar o resultado e falar com você sobre ele. Nada de spam.</p>
+      <p class="consent">Seus dados ficam com a Numit e são usados para enviar o seu resultado e conversar com você sobre ele. Nada de spam.</p>
     </form>
   </section>
 
@@ -137,8 +140,8 @@
   <!-- 3. CARREGANDO -->
   <section class="screen loading" id="s-load">
     <div class="spin"></div>
-    <h2>Calculando a sua nota…</h2>
-    <p class="lead" style="margin-top:10px">Cruzando posicionamento, atendimento e relacionamento.</p>
+    <h2>Preparando o seu resultado…</h2>
+    <p class="lead" style="margin-top:10px">Olhando como a sua clínica atrai, converte e retém.</p>
   </section>
 
   <!-- 4. RESULTADO -->
@@ -149,18 +152,18 @@
     <p class="lead" id="r-text"></p>
 
     <div class="card">
-      <div class="label">Onde você está</div>
+      <div class="label">A jornada da paciente na sua clínica</div>
       <div class="bars" id="r-bars"></div>
     </div>
 
     <div class="card" id="r-costs-card">
-      <div class="label" style="margin-bottom:14px">O que está custando pacientes de alto padrão</div>
+      <div class="label" style="margin-bottom:14px">O que a paciente de alto padrão busca</div>
       <div id="r-costs"></div>
     </div>
 
     <div class="cta">
-      <h2>Quer saber exatamente <em>por onde começar</em>?</h2>
-      <p id="r-cta-text">No diagnóstico gratuito, eu e o time da Numit olhamos a sua operação com você e mostramos o que ajustar primeiro para a experiência da sua clínica acompanhar o preço que você cobra.</p>
+      <h2>Quer um plano para a <em>sua</em> clínica?</h2>
+      <p id="r-cta-text">No diagnóstico gratuito, eu e o time da Numit olhamos com você a jornada da paciente na sua clínica, da primeira mensagem ao acompanhamento, e mostramos por onde começar para atrair, converter e reter pacientes de alto padrão.</p>
       <a class="btn btn-acento" id="r-agenda" href="#" target="_blank" rel="noopener">Agendar meu diagnóstico gratuito</a>
     </div>
     <p class="sig">“Para uma mulher que tem uma rotina extremamente exigente, conveniência também é luxo.”<br>Gabriella Viana, sócia e estrategista-chefe da Numit</p>
@@ -175,48 +178,48 @@
   const $ = (id) => document.getElementById(id);
 
   /* ---------- perguntas (0, 1 ou 2 pontos cada; nota final de 0 a 10) ---------- */
-  const PILARES = { pos: "Posicionamento", atd: "Atendimento", rel: "Relacionamento" };
+  const PILARES = { atr: "Atrair", con: "Converter", ret: "Reter" };
   const Q = [
-    { id: "p1", pilar: "pos", label: "Posicionamento",
-      q: "Quem chega pelo Instagram da sua clínica encontra, antes de tudo…",
+    { id: "p1", pilar: "atr", label: "Atrair",
+      q: "Quem conhece a sua clínica pelo Instagram encontra, em primeiro lugar…",
       opts: [
-        ["Uma lista de procedimentos, valores ou promoções", 0],
-        ["Procedimentos explicados, com antes e depois", 1],
-        ["A médica, o jeito dela de cuidar e o tipo de paciente que ela atende", 2]],
-      custo: ["Você comunica um catálogo de procedimentos",
-        "Uma mulher que quer envelhecer bem não quer comprar uma ampola. Ela procura uma médica em quem confia para cuidar dela. Enquanto a clínica se apresenta como catálogo, a paciente compara preço."] },
-    { id: "p2", pilar: "atd", label: "Atendimento",
-      q: "Uma paciente manda mensagem às 19h de uma terça-feira. Quando ela recebe a primeira resposta?",
+        ["Os procedimentos e tratamentos que a clínica oferece", 0],
+        ["Os resultados e a explicação de cada tratamento", 1],
+        ["A médica, a forma como ela cuida e o tipo de paciente que ela atende", 2]],
+      ins: ["Ela escolhe uma médica, não um procedimento",
+        "A paciente de alto padrão não chega procurando uma ampola ou um protocolo. Ela procura alguém em quem confiar para cuidar dela ao longo dos anos. Quando a comunicação mostra o seu jeito de cuidar e para quem você trabalha, ela se reconhece antes mesmo da primeira mensagem."] },
+    { id: "p2", pilar: "con", label: "Converter",
+      q: "Uma paciente manda mensagem às 19h de uma terça-feira. Em quanto tempo ela costuma receber a primeira resposta?",
       opts: [
-        ["No dia seguinte ou depois", 0],
+        ["No dia seguinte, no horário comercial", 0],
         ["Em algumas horas", 1],
-        ["Em minutos, mesmo fora do horário", 2]],
-      custo: ["A paciente espera para ser atendida",
-        "Para quem tem uma rotina exigente, esperar já é o primeiro sinal de que ali não é alto padrão. Cada hora sem resposta é a paciente conversando com outra clínica."] },
-    { id: "p3", pilar: "atd", label: "Atendimento",
-      q: "Ela pergunta: “quanto custa a consulta?”. O que a sua secretária responde?",
+        ["Em poucos minutos", 2]],
+      ins: ["Para ela, tempo é o maior luxo",
+        "Quem tem uma rotina exigente valoriza ser atendida no momento em que decidiu procurar. Uma resposta rápida e cuidadosa já mostra o padrão da experiência que ela vai ter na clínica."] },
+    { id: "p3", pilar: "con", label: "Converter",
+      q: "Ela pergunta: “quanto custa a consulta?”. Como a conversa costuma seguir?",
       opts: [
-        ["Manda o valor", 0],
-        ["Manda o valor e explica como funciona a consulta", 1],
-        ["Entende o caso dela, mostra por que a clínica é o lugar certo e só então fala do valor", 2]],
-      custo: ["A consulta vira preço de tabela",
-        "Quando o valor vem antes de qualquer conexão, a paciente decide pela conta, não por você. A secretária responde mensagens, mas não conduz uma conversa."] },
-    { id: "p4", pilar: "atd", label: "Atendimento",
-      q: "Para conseguir agendar, a paciente precisa…",
+        ["A secretária informa o valor da consulta", 0],
+        ["Informa o valor e explica como funciona a consulta", 1],
+        ["Primeiro entende o que ela busca, depois apresenta a consulta e o valor", 2]],
+      ins: ["Ela quer ser entendida antes de ouvir o valor",
+        "Quando a secretária pergunta o que trouxe a paciente e conecta isso ao cuidado da médica, o valor da consulta passa a fazer sentido. A conversa deixa de ser uma cotação e vira o começo do tratamento."] },
+    { id: "p4", pilar: "con", label: "Converter",
+      q: "Na hora de agendar, como a paciente recebe as informações?",
       opts: [
-        ["Perguntar tudo separado: valor, horários, endereço, forma de pagamento", 0],
-        ["Depende de quem está atendendo no dia", 1],
-        ["Quase nada: a secretária já envia tudo e oferece os melhores horários para ela", 2]],
-      custo: ["Agendar dá trabalho",
-        "Se a paciente precisa perguntar tudo separado, ela está trabalhando para conseguir ser atendida. Quem paga por conveniência não quer ter trabalho para agendar."] },
-    { id: "p5", pilar: "rel", label: "Relacionamento",
-      q: "Depois do procedimento, quando a clínica volta a falar com essa paciente?",
+        ["Aos poucos, conforme ela vai perguntando", 0],
+        ["Varia conforme quem está atendendo", 1],
+        ["A secretária já envia tudo e sugere os melhores horários para ela", 2]],
+      ins: ["Conveniência também é luxo",
+        "Receber tudo de uma vez (como funciona a consulta, o investimento, as políticas e os melhores horários) poupa a paciente de perguntar item por item. Quanto mais fácil agendar, mais ela sente que está no lugar certo."] },
+    { id: "p5", pilar: "ret", label: "Reter",
+      q: "Depois do procedimento, como acontece o contato com essa paciente?",
       opts: [
-        ["Quando ela procura de novo ou quando tem uma campanha", 0],
-        ["No retorno marcado, mas sem um plano depois disso", 1],
-        ["Existe um plano de acompanhamento, com contatos definidos para cada paciente", 2]],
-      custo: ["A clínica esquece quem já conquistou",
-        "Muitas clínicas investem para conquistar a paciente e depois a equipe esquece que ela existe. Sem acompanhamento, quem já confiou em você vai embora sem ninguém perceber."] },
+        ["Quando ela volta a procurar a clínica ou em datas especiais", 0],
+        ["No retorno marcado", 1],
+        ["Existe um acompanhamento planejado para cada paciente", 2]],
+      ins: ["Ela permanece onde se sente acompanhada",
+        "Depois do procedimento, a paciente de alto padrão espera continuidade: retornos organizados, um plano de cuidado e contatos que fazem sentido para ela. É isso que transforma uma consulta em um relacionamento de anos."] },
     { id: "fat", pilar: null, label: "Para o seu diagnóstico",
       q: "Qual é o faturamento mensal médio da clínica?",
       hint: "Não entra na nota. Serve só para o diagnóstico ser do tamanho da sua operação.",
@@ -224,12 +227,12 @@
   ];
 
   const NIVEIS = [
-    { min: 0, nome: "Premium na <em>fachada</em>",
-      txt: "A sua clínica pode até parecer cara, mas a experiência ainda não sustenta o preço. A paciente de alto padrão percebe isso na primeira mensagem, e é aí que ela escolhe outra clínica." },
-    { min: 5, nome: "Premium <em>pela metade</em>",
-      txt: "Você já tem pontos de alto padrão, mas a paciente encontra atrito em algum lugar do caminho. É nesse atrito que a percepção de valor desaparece e a decisão vira preço." },
-    { min: 8, nome: "Premium <em>de verdade</em>",
-      txt: "A experiência acompanha o preço que você cobra. O desafio agora é crescer sem perder isso: com mais pacientes, é a estrutura que segura o padrão, não a boa vontade da equipe." }
+    { min: 0, nome: "Nível <em>essencial</em>",
+      txt: "Sua clínica tem a base para receber pacientes de alto padrão. O próximo passo é estruturar a jornada dela, da primeira mensagem ao acompanhamento depois do procedimento. Abaixo estão os pontos que mais fazem diferença para esse perfil de paciente." },
+    { min: 5, nome: "Nível <em>em ascensão</em>",
+      txt: "Você já entrega parte do que a paciente de alto padrão busca. Com alguns ajustes na jornada, ela passa a escolher, agendar e permanecer na sua clínica com muito mais naturalidade." },
+    { min: 8, nome: "Nível <em>alto padrão</em>",
+      txt: "A jornada da sua clínica já conversa com o que a paciente de alto padrão busca. O desafio agora é manter esse padrão enquanto a clínica cresce, com processos que não dependam só da boa vontade da equipe." }
   ];
 
   /* ---------- sessão, UTMs ---------- */
@@ -315,39 +318,40 @@
   function finish() {
     $("prog").style.width = "100%";
     show("s-load");
-    const pts = { pos: 0, atd: 0, rel: 0 }, max = { pos: 0, atd: 0, rel: 0 };
-    let nota = 0; const custos = []; const detalhe = {};
+    const pts = { atr: 0, con: 0, ret: 0 }, max = { atr: 0, con: 0, ret: 0 };
+    let nota = 0; const insights = []; const detalhe = {};
     Q.forEach(q => {
       const i = resp[q.id], [txt, p] = q.opts[i];
       detalhe[q.id] = txt;
       if (!q.pilar) return;
       pts[q.pilar] += p; max[q.pilar] += 2; nota += p;
-      if (p < 2) custos.push({ p, c: q.custo });
+      insights.push({ p, c: q.ins });
     });
     const nivel = NIVEIS.filter(n => nota >= n.min).pop();
     const nivelTxt = nivel.nome.replace(/<[^>]+>/g, "");
-    send("resultado", Object.assign({ nota, nivel: nivelTxt, pts_posicionamento: pts.pos, pts_atendimento: pts.atd, pts_relacionamento: pts.rel, faturamento: detalhe.fat }, detalhe));
+    send("resultado", Object.assign({ nota, nivel: nivelTxt, pts_atrair: pts.atr, pts_converter: pts.con, pts_reter: pts.ret, faturamento: detalhe.fat }, detalhe));
     px("CompleteRegistration", { value: nota });
 
     const primeiro = (lead.nome || "").split(" ").filter(w => !/^(dra?|dr)\.?$/i.test(w))[0] || "";
-    $("r-hello").textContent = primeiro ? `${primeiro}, esta é a sua nota` : "A sua nota";
+    $("r-hello").textContent = primeiro ? `${primeiro}, este é o seu resultado` : "O seu resultado";
     $("r-level").innerHTML = nivel.nome;
     $("r-text").textContent = nivel.txt;
     const bars = $("r-bars"); bars.innerHTML = "";
     Object.keys(PILARES).forEach(k => {
       const r = pts[k] / max[k], cls = r >= .99 ? "high" : r >= .5 ? "mid" : "low";
-      const st = cls === "high" ? "no padrão" : cls === "mid" ? "com atrito" : "crítico";
+      const st = cls === "high" ? "consolidado" : cls === "mid" ? "em evolução" : "maior oportunidade";
       const d = document.createElement("div"); d.className = "bar " + cls;
       d.innerHTML = `<div class="top"><strong>${PILARES[k]}</strong><span>${st}</span></div><div class="track"><i data-w="${Math.max(6, r * 100)}"></i></div>`;
       bars.appendChild(d);
     });
     const cb = $("r-costs"); cb.innerHTML = "";
-    custos.sort((a, b) => a.p - b.p).forEach(({ c }) => {
+    insights.sort((a, b) => a.p - b.p).forEach(({ p, c }) => {
       const d = document.createElement("div"); d.className = "cost";
-      d.innerHTML = "<h3></h3><p></p>"; d.querySelector("h3").textContent = c[0]; d.querySelector("p").textContent = c[1];
+      d.innerHTML = '<span class="tag"></span><h3></h3><p></p>';
+      const t = d.querySelector(".tag"); t.className = "tag " + (p < 2 ? "op" : "ok"); t.textContent = p < 2 ? "Oportunidade" : "Você já entrega isso";
+      d.querySelector("h3").textContent = c[0]; d.querySelector("p").textContent = c[1];
       cb.appendChild(d);
     });
-    $("r-costs-card").style.display = custos.length ? "" : "none";
 
     const a = $("r-agenda");
     if (C.AGENDA_URL) {

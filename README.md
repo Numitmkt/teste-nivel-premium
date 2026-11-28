@@ -6,7 +6,7 @@ CTA do reel "Se a Silvia Braz me contratasse" (comente TESTE).
 ## Configurar (topo do index.html, `window.CONFIG`)
 - `WEBHOOK_URL`: webhook do n8n que leva o lead para o Kommo. Recebe POST `application/x-www-form-urlencoded` em 3 momentos:
   - `etapa=captura`: nome, whatsapp (com 55), email, especialidade, sessao, utm_*
-  - `etapa=resultado`: mesmos campos + nota (0 a 10), nivel, pts_posicionamento (0-2), pts_atendimento (0-6), pts_relacionamento (0-2), p1..p5 (texto da resposta), faturamento
+  - `etapa=resultado`: mesmos campos + nota (0 a 10), nivel (essencial, em ascensão, alto padrão), pts_atrair (0-2), pts_converter (0-6), pts_reter (0-2), p1..p5 (texto da resposta), faturamento
   - `etapa=clicou_agendar`: sessao, nota, nivel
   - Use `sessao` para atualizar o mesmo lead nas 3 etapas.
 - `AGENDA_URL`: link de agendamento (Calendly recebe nome, e-mail e WhatsApp preenchidos).
